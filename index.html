@@ -1,0 +1,411 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <title>StyleHub - Moda Premium al mejor precio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="stylesheet" href="assets/css/pages/index.css">
+
+    <link rel="stylesheet" href="assets/css/responsive-global.css">
+    <script src="https://accounts.google.com/gsi/client" async defer onload="if(typeof initGoogleSignIn==='function')initGoogleSignIn()"></script>
+</head>
+<body>
+    <!-- Google Identity onload container -->
+        <div id="g_id_onload"
+            data-client_id="252457363364-ciqlidgir7l2m3pmk07dm4h6d4lausn5.apps.googleusercontent.com"
+            data-callback="handleGoogleSignIn"
+            data-auto_prompt="false">
+    </div>
+    <!-- Top Bar Premium -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-message">¡Envío gratis en pedidos superiores a $49.99!</div>
+            <div class="top-links">
+                <a href="ayuda.html"><i class="fas fa-question-circle"></i> Ayuda</a>
+                <a href="seguimiento.html"><i class="fas fa-shipping-fast"></i> Seguimiento</a>
+                <a href="#" class="language-selector"><i class="fas fa-globe"></i> ES</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Premium -->
+    <header>
+        <div class="container main-header">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-crown"></i>
+                    Style<span>Hub</span>
+                </a>
+
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Buscar productos, marcas y más...">
+                    <button type="submit" id="searchButton"><i class="fas fa-search"></i></button>
+
+                    <!-- Sugerencias de búsqueda mejoradas -->
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                </div>
+
+                <div class="user-actions">
+                    <a href="#" class="account-link" id="accountLink" onclick="openAuthModal(event)">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="accountText">Mi cuenta</span>
+                    </a>
+                    <div class="wishlist-wrapper">
+                        <a href="Favoritos.html" class="wishlist-link">
+                            <i class="fas fa-heart"></i>
+                            <span>Favoritos</span>
+                        </a>
+                        <span class="wishlist-count" id="wishlistCount">0</span>
+                    </div>
+                    <div class="cart-wrapper">
+                        <a href="carrito.html" class="cart-link">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span>Carrito</span>
+                        </a>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Premium con Dropdowns -->
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Inicio</a></li>
+
+                    <!-- Dropdown Mujer -->
+                    <li class="dropdown">
+                        <a href="vestidos.html" class="nav-link"><i class="fas fa-female"></i> Mujer <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <div class="dropdown-header">ROPA DE MUJER</div>
+                            <a href="vestidos.html"><i class="fas fa-tshirt"></i> Vestidos</a>
+                            <a href="tops.html"><i class="fas fa-tshirt"></i> Tops y Blusas</a>
+                            <a href="pantalones-mujer.html"><i class="fas fa-tshirt"></i> Pantalones</a>
+                            <a href="faldas.html"><i class="fas fa-tshirt"></i> Faldas</a>
+                            <a href="chaquetas-mujer.html"><i class="fas fa-tshirt"></i> Chaquetas</a>
+                            <div class="dropdown-header">ACCESORIOS</div>
+                            <a href="bolsos.html"><i class="fas fa-shopping-bag"></i> Bolsos</a>
+                            <a href="joyeria.html"><i class="fas fa-gem"></i> Joyería</a>
+                            <a href="zapatos-mujer.html"><i class="fas fa-shoe-prints"></i> Zapatos</a>
+                        </div>
+                    </li>
+
+                    <!-- Dropdown Hombre -->
+                    <li class="dropdown">
+                        <a href="camisas.html" class="nav-link"><i class="fas fa-male"></i> Hombre <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <div class="dropdown-header">ROPA DE HOMBRE</div>
+                            <a href="camisetas.html"><i class="fas fa-tshirt"></i> Camisetas</a>
+                            <a href="camisas.html"><i class="fas fa-tshirt"></i> Camisas</a>
+                            <a href="pantalones-hombre.html"><i class="fas fa-tshirt"></i> Pantalones</a>
+                            <a href="chaquetas.html"><i class="fas fa-tshirt"></i> Chaquetas</a>
+                            <a href="trajes.html"><i class="fas fa-tshirt"></i> Trajes</a>
+                            <div class="dropdown-header">ACCESORIOS</div>
+                            <a href="zapatos-hombre.html"><i class="fas fa-shoe-prints"></i> Zapatos</a>
+                            <a href="relojes.html"><i class="fas fa-clock"></i> Relojes</a>
+                            <a href="cinturones.html"><i class="fas fa-belt"></i> Cinturones</a>
+                        </div>
+                    </li>
+
+                    <!-- Dropdown Niños -->
+                    <li class="dropdown">
+                        <a href="camisetas-niños.html" class="nav-link"><i class="fas fa-child"></i> Niños <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <div class="dropdown-header">NIÑAS</div>
+                            <a href="tops-niña.html"><i class="fas fa-tshirt"></i> Tops para niñas</a>
+                            <a href="pantalones-niña.html"><i class="fas fa-tshirt"></i> Pantalones para niñas</a>
+
+                            <div class="dropdown-header">NIÑOS</div>
+                            <a href="camisetas-niños.html"><i class="fas fa-tshirt"></i> Camisetas para niños</a>
+                            <a href="pantalones-niño.html"><i class="fas fa-tshirt"></i> Pantalones para niño</a>
+                            <a href="chaquetas-niño.html"><i class="fas fa-tshirt"></i> Chaquetas para niño</a>
+
+                            <div class="dropdown-header">BEBÉS</div>
+                            <a href="bebes.html"><i class="fas fa-baby"></i> Ropa de bebé</a>
+                        </div>
+                    </li>
+
+                    <li><a href="novedades.html" class="nav-link"><i class="fas fa-star"></i> Novedades</a></li>
+                    <li><a href="ofertas.html" class="nav-link"><i class="fas fa-tag"></i> Ofertas</a></li>
+                    <li><a href="colecciones.html" class="nav-link"><i class="fas fa-palette"></i> Colecciones</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Replaced banner with 'Sobre Nosotros' content (from sobre-nosotros.html) -->
+    <main class="container" style="padding:40px 20px; max-width:900px;">
+        <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;">
+            <div style="flex:1;min-width:260px;">
+                <h1>Sobre Nosotros</h1>
+                <p><strong>Mi Empresa</strong> es una tienda dedicada a ofrecer moda de calidad a precios accesibles. Nos enfocamos en seleccionar prendas con buen diseño y materiales duraderos, además de brindar un servicio de atención al cliente cercano y rápido.</p>
+
+                <h2>Nuestra misión</h2>
+                <p>Ofrecer productos de moda que inspiren confianza y estilo a nuestros clientes, priorizando la experiencia de compra y la satisfacción postventa.</p>
+
+                <h2>Contacto</h2>
+                <p>Correo: <a href="mailto:contacto@miempresa.com">contacto@miempresa.com</a></p>
+                <p>Teléfono: +34 600 000 000</p>
+
+                <h2>Nuestros valores</h2>
+                <ul>
+                    <li>Calidad y diseño</li>
+                    <li>Transparencia</li>
+                    <li>Atención al cliente</li>
+                    <li>Sostenibilidad</li>
+                </ul>
+            </div>
+
+            <div style="width:320px;max-width:100%;">
+                <img src="https://http2.mlstatic.com/D_NQ_NP_630721-MLM85422037497_052025-O-conjunto-de-moda-elegante-casual-de-dos-pcs-ropa-para-mujer.webp" alt="Conjunto moda elegante" style="width:100%;border-radius:8px;object-fit:cover;">
+            </div>
+        </div>
+    </main>
+
+    <!-- Categories Premium -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Categorías Destacadas</h2>
+            <div class="category-grid">
+                <a href="novedades.html" class="category-card">
+                    <img src="https://placehold.co/600x400/ff3366/ffffff?text=Novedades" alt="Novedades" loading="lazy" decoding="async">
+                    <div class="overlay">
+                        <h3>Novedades</h3>
+                        <p>Colección 2024</p>
+                    </div>
+                </a>
+                <a href="ofertas.html" class="category-card">
+                    <img src="https://placehold.co/600x400/ffcc00/000000?text=Ofertas" alt="Ofertas" loading="lazy" decoding="async">
+                    <div class="overlay">
+                        <h3>Ofertas Especiales</h3>
+                        <p>Hasta 70% de descuento</p>
+                    </div>
+                </a>
+                <a href="colecciones.html" class="category-card">
+                    <img src="https://placehold.co/600x400/1a1a1a/ff3366?text=Colecciones" alt="Colecciones" loading="lazy" decoding="async">
+                    <div class="overlay">
+                        <h3>Colecciones Exclusivas</h3>
+                        <p>Diseños únicos</p>
+                    </div>
+                </a>
+                <a href="Favoritos.html" class="category-card">
+                    <img src="https://placehold.co/600x400/ff3366/ffffff?text=Favoritos" alt="Favoritos" loading="lazy" decoding="async">
+                    <div class="overlay">
+                        <h3>Mis Favoritos</h3>
+                        <p>Guarda tus productos</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-strip">
+        <div class="container trust-grid">
+            <article class="trust-item">
+                <i class="fas fa-shield-heart"></i>
+                <div>
+                    <h3>Pago 100% seguro</h3>
+                    <p>Pasarela protegida y datos cifrados.</p>
+                </div>
+            </article>
+            <article class="trust-item">
+                <i class="fas fa-truck-fast"></i>
+                <div>
+                    <h3>Envío express</h3>
+                    <p>Entrega estimada de 2 a 5 días hábiles.</p>
+                </div>
+            </article>
+            <article class="trust-item">
+                <i class="fas fa-rotate-left"></i>
+                <div>
+                    <h3>Cambios fáciles</h3>
+                    <p>Hasta 30 días para cambios y devoluciones.</p>
+                </div>
+            </article>
+            <article class="trust-item">
+                <i class="fas fa-headset"></i>
+                <div>
+                    <h3>Soporte premium</h3>
+                    <p>Atención personalizada 24/7 por WhatsApp y email.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <div class="featured-head">
+                <h2 class="section-title">Productos Destacados</h2>
+                <div class="featured-sort-wrap">
+                    <label for="featuredSort">Ordenar por:</label>
+                    <select id="featuredSort">
+                        <option value="featured">Destacados</option>
+                        <option value="newest">Más nuevos</option>
+                        <option value="price-asc">Precio: menor a mayor</option>
+                        <option value="price-desc">Precio: mayor a menor</option>
+                    </select>
+                </div>
+            </div>
+            <div class="product-grid" id="featuredProductsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Modal de Resultados de Búsqueda -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-content">
+            <div class="search-modal-header">
+                <h2>Resultados de búsqueda</h2>
+                <button class="close-modal" id="closeSearchModal">&times;</button>
+            </div>
+            <div class="search-stats" id="searchStats"></div>
+            <div class="search-results-grid" id="searchResultsGrid"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Autenticación -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-modal-content">
+            <button class="auth-close" onclick="closeAuthModal()">&times;</button>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('login')" id="loginTab">Iniciar Sesión</div>
+                <div class="auth-tab" onclick="switchAuthTab('register')" id="registerTab">Registrarse</div>
+            </div>
+
+            <!-- Formulario de Login -->
+            <div class="auth-form active" id="loginForm">
+                <div class="error-message" id="loginError" style="display: none;"></div>
+                <form onsubmit="handleLogin(event)" autocomplete="on">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" name="email" autocomplete="email" required placeholder="tu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <input type="password" id="loginPassword" name="password" autocomplete="current-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="auth-submit" id="loginBtn">
+                        <span>Iniciar Sesión</span>
+                    </button>
+                </form>
+                <div class="auth-social">
+                    <div class="auth-divider"><span>o con</span></div>
+                    <div class="google-signin-btn-container" style="display:flex;justify-content:center;"></div>
+                </div>
+                <div class="auth-footer">
+                    ¿No tienes cuenta? <a onclick="switchAuthTab('register')">Regístrate</a>
+                </div>
+            </div>
+
+            <!-- Formulario de Registro -->
+            <div class="auth-form" id="registerForm">
+                <div class="error-message" id="registerError" style="display: none;"></div>
+                <form onsubmit="handleRegister(event)" autocomplete="on">
+                    <div class="form-group">
+                        <label for="registerName">Nombre completo</label>
+                        <input type="text" id="registerName" name="name" autocomplete="name" required placeholder="María García">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" name="email" autocomplete="email" required placeholder="maria@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Contraseña</label>
+                        <input type="password" id="registerPassword" name="password" autocomplete="new-password" required placeholder="Mínimo 6 caracteres">
+                    </div>
+                    <button type="submit" class="auth-submit" id="registerBtn">
+                        <span>Crear Cuenta</span>
+                    </button>
+                </form>
+                <div class="auth-social">
+                    <div class="auth-divider"><span>o con</span></div>
+                    <div class="google-signin-btn-container" style="display:flex;justify-content:center;"></div>
+                </div>
+                <div class="auth-footer">
+                    ¿Ya tienes cuenta? <a onclick="switchAuthTab('login')">Inicia sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Premium -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Promotional / help / about columns removed as requested -->
+
+                <div class="footer-column contact-premium">
+                    <h3>Contacto Premium</h3>
+                    <ul>
+                        <li><a href="mailto:6232300227@univermilenium.edu.mx"><i class="fas fa-envelope"></i> 6232300227@univermilenium.edu.mx</a></li>
+                        <li><a href="tel:5613807750"><i class="fas fa-phone"></i> 5613807750</a></li>
+                        <li class="social-icons" style="margin-top:8px;">
+                            <a href="https://www.instagram.com/stylehub.pics?igsh=OG93anRwcXJ4cjYy&utm_source=qr" target="_blank" rel="noopener" style="margin-right:8px;"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@stylehub410?_r=1&_t=ZS-95FOZwFHlpI" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2024 StyleHub Premium. Todos los derechos reservados.</p>
+                <p>Desarrollado con <i class="fas fa-heart"></i> para los amantes de la moda premium</p>
+            </div>
+        </div>
+    </footer>
+
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/pages/index.js"></script>
+        <script>
+            // Ensure `Mi cuenta` works reliably on index page: open modal when logged out, navigate when logged in
+            (function() {
+                function bindIndexAccount() {
+                    const accountLink = document.getElementById('accountLink');
+                    if (!accountLink) return;
+                    accountLink.removeAttribute('onclick');
+                    accountLink.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        try {
+                            const winUser = window.currentUser || JSON.parse(localStorage.getItem('currentUser') || 'null');
+                            if (winUser) {
+                                const dest = (winUser.role === 'admin') ? 'admin-dashboard.html' : 'usuarios.html';
+                                window.location.href = dest;
+                            } else {
+                                if (typeof openAuthModal === 'function') openAuthModal(e);
+                            }
+                        } catch (_err) {
+                            if (typeof openAuthModal === 'function') openAuthModal(e);
+                        }
+                    });
+                }
+                // Bind now and on storage changes (cross-tab login)
+                document.addEventListener('DOMContentLoaded', bindIndexAccount);
+                window.addEventListener('storage', function(e) {
+                    if (e.key === 'currentUser' || e.key === 'token') bindIndexAccount();
+                });
+            })();
+        </script>
+    <script src="assets/js/dynamic-page-products.js"></script>
+    <script src="assets/js/mobile-menu-fix.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

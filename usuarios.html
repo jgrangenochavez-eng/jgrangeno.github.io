@@ -1,0 +1,306 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <title>Iniciar Sesión - StyleHub Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="stylesheet" href="assets/css/pages/usuarios.css">
+
+    <link rel="stylesheet" href="assets/css/responsive-global.css">
+    <script src="https://accounts.google.com/gsi/client" async defer onload="if(typeof initGoogleSignIn==='function')initGoogleSignIn()"></script>
+</head>
+<body>
+    <!-- Google Identity onload container -->
+        <div id="g_id_onload"
+            data-client_id="252457363364-ciqlidgir7l2m3pmk07dm4h6d4lausn5.apps.googleusercontent.com"
+            data-callback="handleGoogleSignIn"
+            data-auto_prompt="false">
+    </div>
+    <!-- Top Bar Premium -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-message">¡Envío gratis en pedidos superiores a $49.99!</div>
+            <div class="top-links">
+                <a href="ayuda.html"><i class="fas fa-question-circle"></i> Ayuda</a>
+                <a href="seguimiento.html"><i class="fas fa-shipping-fast"></i> Seguimiento</a>
+                <a href="#" class="language-selector"><i class="fas fa-globe"></i> ES</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Premium -->
+    <header>
+        <div class="container main-header">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-crown"></i>
+                    Style<span>Hub</span>
+                </a>
+
+                <!-- mobile menu toggle and search removed on usuarios.html -->
+
+                <div class="user-actions">
+                    <a href="#" class="account-link" id="accountLink" onclick="openAuthModal(event)">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="accountText">Mi cuenta</span>
+                    </a>
+                    <div class="wishlist-wrapper">
+                        <a href="Favoritos.html" class="wishlist-link">
+                            <i class="fas fa-heart"></i>
+                            <span>Favoritos</span>
+                        </a>
+                        <span class="wishlist-count" id="wishlistCount">0</span>
+                    </div>
+                    <div class="cart-wrapper">
+                        <a href="carrito.html" class="cart-link">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span>Carrito</span>
+                        </a>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation removed on usuarios.html -->
+    </header>
+    
+    <!-- Sección de Login -->
+    <section class="login-section">
+        <div style="padding:16px 30px 0 30px; text-align:left;">
+            <a id="backHomeBtn" href="index.html" style="display:inline-block;background:#111;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:600;">← Volver al inicio</a>
+        </div>
+        <div class="container">
+            <div class="login-container">
+                <div class="login-header">
+                    <i class="fas fa-user-circle"></i>
+                    <h2>Bienvenido</h2>
+                    <p>Inicia sesión en tu cuenta</p>
+                    <div class="auth-banner-wrap">
+                        <img src="imagenes/inicio de sesion.png" alt="Inicio de sesión" class="auth-banner">
+                        <div class="g_id_signin banner-google" data-type="standard" data-size="large" data-theme="outline" data-text="continue_with" data-shape="rectangular" data-logo_alignment="left"></div>
+                    </div>
+                </div>
+
+                <div class="login-form">
+                    <form id="loginFormPage">
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Correo electrónico</label>
+                            <input type="email" id="email" placeholder="tucorreo@ejemplo.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Contraseña</label>
+                            <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" id="rememberMe">
+                                <span>Recordarme</span>
+                            </label>
+                            <a href="#" class="forgot-password" id="forgotPassword">
+                                <i class="fas fa-question-circle"></i> ¿Olvidaste tu contraseña?
+                            </a>
+                        </div>
+
+                        <button type="submit" class="login-btn" id="loginBtnPage">
+                            <span><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</span>
+                        </button>
+                    </form>
+
+                    <div class="register-link">
+                        <p>¿No tienes una cuenta?</p>
+                        <a href="#" onclick="openAuthModal(event); switchAuthTab('register'); return false;" class="btn-outline-register">
+                            <i class="fas fa-user-plus"></i> Crear cuenta nueva
+                        </a>
+                    </div>
+
+                    <div class="social-login auth-social">
+                        <div class="auth-divider"><span>o con</span></div>
+                        <div style="display:flex;flex-direction:column;gap:8px;">
+                            <div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline" data-text="continue_with" data-shape="rectangular" data-logo_alignment="left" style="display:flex;justify-content:center;width:100%;"></div>
+                            <a href="#" id="facebookLogin" class="social-btn facebook" style="width:100%;justify-content:center;display:inline-flex;">
+                                <i class="fab fa-facebook-f"></i> Continuar con Facebook
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="account-section" id="accountSection" style="display: none;">
+        <div class="container">
+            <div class="account-container">
+                <div class="account-header">
+                    <div>
+                        <h2><i class="fas fa-id-badge"></i> Mi Cuenta</h2>
+                        <p id="accountWelcomeText">Gestiona tu perfil y tus compras</p>
+                    </div>
+                    <a id="backHomeAccountBtn" href="index.html" style="display:inline-block;background:#111;color:#fff;padding:8px 12px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:10px;">← Volver al inicio</a>
+                    <button id="accountLogoutBtn" class="btn-outline-account" type="button">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+                    </button>
+                </div>
+
+                <div class="account-tabs" id="accountTabs">
+                    <button class="account-tab-btn active" type="button" data-target="profilePanel">Perfil</button>
+                    <button class="account-tab-btn" type="button" data-target="historyPanel">Historial de compras</button>
+                    <button class="account-tab-btn" type="button" data-target="recentPanel">Compras recientes y llegada</button>
+                </div>
+
+                <div class="account-panels">
+                    <div class="account-panel active" id="profilePanel">
+                        <form id="profileForm" class="profile-form">
+                            <div class="profile-grid">
+                                <div class="form-group">
+                                    <label for="profileName"><i class="fas fa-user"></i> Nombre completo</label>
+                                    <input type="text" id="profileName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileEmail"><i class="fas fa-envelope"></i> Correo electrónico</label>
+                                    <input type="email" id="profileEmail" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profilePhone"><i class="fas fa-phone"></i> Teléfono</label>
+                                    <input type="text" id="profilePhone" placeholder="+34 600 123 456">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileAddress"><i class="fas fa-map-marker-alt"></i> Dirección</label>
+                                    <input type="text" id="profileAddress" placeholder="Calle y número">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileCity"><i class="fas fa-city"></i> Ciudad</label>
+                                    <input type="text" id="profileCity" placeholder="Madrid">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileZipCode"><i class="fas fa-mail-bulk"></i> Código postal</label>
+                                    <input type="text" id="profileZipCode" placeholder="28001">
+                                </div>
+                            </div>
+                            <button type="submit" class="login-btn" id="saveProfileBtn">
+                                <span><i class="fas fa-save"></i> Guardar cambios</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="account-panel" id="historyPanel">
+                        <div id="orderHistoryList" class="orders-list"></div>
+                    </div>
+
+                    <div class="account-panel" id="recentPanel">
+                        <div id="recentOrdersList" class="orders-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de recuperación de contraseña -->
+    <div id="forgotModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeForgotModal()">&times;</span>
+            <i class="fas fa-key modal-icon"></i>
+            <h3 class="modal-title">Recuperar contraseña</h3>
+            <p class="modal-desc">Te enviaremos un enlace para restablecer tu contraseña</p>
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Correo electrónico</label>
+                <input type="email" id="resetEmail" placeholder="tucorreo@ejemplo.com">
+            </div>
+            <button onclick="sendResetLink()" class="login-btn" style="margin-bottom: 0;">
+                <span><i class="fas fa-paper-plane"></i> Enviar enlace</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Search modal removed for usuarios.html -->
+
+    <!-- Modal de Autenticación -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-modal-content">
+            <button class="auth-close" onclick="closeAuthModal()">&times;</button>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('login')" id="loginTab">Iniciar Sesión</div>
+                <div class="auth-tab" onclick="switchAuthTab('register')" id="registerTab">Registrarse</div>
+            </div>
+
+            <!-- Formulario de Login -->
+            <div class="auth-form active" id="loginForm">
+                <div class="error-message" id="loginError" style="display: none;"></div>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required placeholder="tu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="auth-submit">
+                        <span>Iniciar Sesión</span>
+                    </button>
+                </form>
+                <div class="auth-social">
+                    <div class="auth-divider"><span>o con</span></div>
+                    <div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline" data-text="continue_with" data-shape="rectangular" data-logo_alignment="left" style="display:flex;justify-content:center;width:100%;"></div>
+                </div>
+                <div class="auth-footer">
+                    ¿No tienes cuenta? <a onclick="switchAuthTab('register')">Regístrate</a>
+                </div>
+            </div>
+
+            <!-- Formulario de Registro -->
+            <div class="auth-form" id="registerForm">
+                <div class="error-message" id="registerError" style="display: none;"></div>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="registerName">Nombre completo</label>
+                        <input type="text" id="registerName" required placeholder="María García">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required placeholder="maria@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Contraseña</label>
+                        <input type="password" id="registerPassword" required placeholder="Mínimo 6 caracteres">
+                    </div>
+                    <button type="submit" class="auth-submit">
+                        <span>Crear Cuenta</span>
+                    </button>
+                </form>
+                <div class="auth-social">
+                    <div class="auth-divider"><span>o con</span></div>
+                    <div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline" data-text="continue_with" data-shape="rectangular" data-logo_alignment="left" style="display:flex;justify-content:center;width:100%;"></div>
+                </div>
+                <div class="auth-footer">
+                    ¿Ya tienes cuenta? <a onclick="switchAuthTab('login')">Inicia sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer removed for usuarios.html -->
+
+    <script src="assets/js/pages/index.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/pages/usuarios.js"></script>
+    <script src="assets/js/mobile-menu-fix.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

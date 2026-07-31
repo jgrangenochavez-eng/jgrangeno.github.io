@@ -1,0 +1,461 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <title>Colecciones Exclusivas - StyleHub Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="stylesheet" href="assets/css/pages/colecciones.css">
+
+    <link rel="stylesheet" href="assets/css/responsive-global.css">
+    <script src="https://accounts.google.com/gsi/client" async defer onload="if(typeof initGoogleSignIn==='function')initGoogleSignIn()"></script>
+</head>
+<body>
+    <!-- Google Identity onload container -->
+        <div id="g_id_onload"
+            data-client_id="252457363364-ciqlidgir7l2m3pmk07dm4h6d4lausn5.apps.googleusercontent.com"
+            data-callback="handleGoogleSignIn"
+            data-auto_prompt="false">
+    </div>
+    <!-- Top Bar Premium -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-message">¡Envío gratis en pedidos superiores a $49.99!</div>
+            <div class="top-links">
+                <a href="ayuda.html"><i class="fas fa-question-circle"></i> Ayuda</a>
+                <a href="seguimiento.html"><i class="fas fa-shipping-fast"></i> Seguimiento</a>
+                <a href="#" class="language-selector"><i class="fas fa-globe"></i> ES</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Premium -->
+    <header>
+        <div class="container main-header">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-crown"></i>
+                    Style<span>Hub</span>
+                </a>
+
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Buscar productos, marcas y más...">
+                    <button type="submit" id="searchButton"><i class="fas fa-search"></i></button>
+
+                    <!-- Sugerencias de búsqueda mejoradas -->
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                </div>
+
+                <div class="user-actions">
+                    <a href="#" class="account-link" id="accountLink" onclick="openAuthModal(event)">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="accountText">Mi cuenta</span>
+                    </a>
+                    <div class="wishlist-wrapper">
+                        <a href="Favoritos.html" class="wishlist-link">
+                            <i class="fas fa-heart"></i>
+                            <span>Favoritos</span>
+                        </a>
+                        <span class="wishlist-count" id="wishlistCount">0</span>
+                    </div>
+                    <div class="cart-wrapper">
+                        <a href="carrito.html" class="cart-link">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span>Carrito</span>
+                        </a>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Premium con Dropdowns -->
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Inicio</a></li>
+
+                    <!-- Dropdown Mujer -->
+                    <li class="dropdown">
+                        <a href="vestidos.html" class="nav-link"><i class="fas fa-female"></i> Mujer <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <div class="dropdown-header">ROPA DE MUJER</div>
+                            <a href="vestidos.html"><i class="fas fa-tshirt"></i> Vestidos</a>
+                            <a href="tops.html"><i class="fas fa-tshirt"></i> Tops y Blusas</a>
+                            <a href="pantalones-mujer.html"><i class="fas fa-tshirt"></i> Pantalones</a>
+                            <a href="faldas.html"><i class="fas fa-tshirt"></i> Faldas</a>
+                            <a href="chaquetas-mujer.html"><i class="fas fa-tshirt"></i> Chaquetas</a>
+                            <div class="dropdown-header">ACCESORIOS</div>
+                            <a href="bolsos.html"><i class="fas fa-shopping-bag"></i> Bolsos</a>
+                            <a href="joyeria.html"><i class="fas fa-gem"></i> Joyería</a>
+                            <a href="zapatos-mujer.html"><i class="fas fa-shoe-prints"></i> Zapatos</a>
+                        </div>
+                    </li>
+
+                    <!-- Dropdown Hombre -->
+                    <li class="dropdown">
+                        <a href="camisas.html" class="nav-link"><i class="fas fa-male"></i> Hombre <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <div class="dropdown-header">ROPA DE HOMBRE</div>
+                            <a href="camisetas.html"><i class="fas fa-tshirt"></i> Camisetas</a>
+                            <a href="camisas.html"><i class="fas fa-tshirt"></i> Camisas</a>
+                            <a href="pantalones-hombre.html"><i class="fas fa-tshirt"></i> Pantalones</a>
+                            <a href="chaquetas.html"><i class="fas fa-tshirt"></i> Chaquetas</a>
+                            <a href="trajes.html"><i class="fas fa-tshirt"></i> Trajes</a>
+                            <div class="dropdown-header">ACCESORIOS</div>
+                            <a href="zapatos-hombre.html"><i class="fas fa-shoe-prints"></i> Zapatos</a>
+                            <a href="relojes.html"><i class="fas fa-clock"></i> Relojes</a>
+                            <a href="cinturones.html"><i class="fas fa-belt"></i> Cinturones</a>
+                        </div>
+                    </li>
+
+                    <!-- Dropdown Niños -->
+                    <li class="dropdown">
+                        <a href="camisetas-niños.html" class="nav-link"><i class="fas fa-child"></i> Niños <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <div class="dropdown-header">NIÑAS</div>
+                            <a href="tops-niña.html"><i class="fas fa-tshirt"></i> Tops para niñas</a>
+                            <a href="pantalones-niña.html"><i class="fas fa-tshirt"></i> Pantalones para niñas</a>
+
+                            <div class="dropdown-header">NIÑOS</div>
+                            <a href="camisetas-niños.html"><i class="fas fa-tshirt"></i> Camisetas para niños</a>
+                            <a href="pantalones-niño.html"><i class="fas fa-tshirt"></i> Pantalones para niño</a>
+                            <a href="chaquetas-niño.html"><i class="fas fa-tshirt"></i> Chaquetas para niño</a>
+
+                            <div class="dropdown-header">BEBÉS</div>
+                            <a href="bebes.html"><i class="fas fa-baby"></i> Ropa de bebé</a>
+                        </div>
+                    </li>
+
+                    <li><a href="novedades.html" class="nav-link"><i class="fas fa-star"></i> Novedades</a></li>
+                    <li><a href="ofertas.html" class="nav-link"><i class="fas fa-tag"></i> Ofertas</a></li>
+                    <li><a href="colecciones.html" class="nav-link"><i class="fas fa-palette"></i> Colecciones</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Colecciones Exclusivas</span>
+        </div>
+    </div>
+
+    <!-- Collections Header -->
+    <section class="collections-header">
+        <div class="container">
+            <h1>Colecciones Exclusivas</h1>
+            <p>Descubre nuestras colecciones diseñadas para inspirar tu estilo. Desde tendencias de temporada hasta ediciones limitadas.</p>
+        </div>
+    </section>
+
+    <!-- Seasonal Collections -->
+    <section class="seasonal-collections">
+        <div class="container">
+            <h2 class="section-title">Colecciones de Temporada</h2>
+            <div class="seasonal-grid">
+                <div class="seasonal-card" onclick="window.location.href='vestidos.html'">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Primavera-Verano 2024">
+                    <div class="seasonal-overlay">
+                        <h3>Primavera-Verano 2024</h3>
+                        <p>Descubre los colores y texturas de la nueva temporada. Frescura y estilo para los días más cálidos.</p>
+                        <span class="seasonal-tag">Nueva Colección</span>
+                    </div>
+                </div>
+                <div class="seasonal-card" onclick="window.location.href='abrigos.html'">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Otoño-Invierno 2024">
+                    <div class="seasonal-overlay">
+                        <h3>Otoño-Invierno 2024</h3>
+                        <p>Prepárate para la temporada de frío con nuestras prendas más cálidas y elegantes. Capas, texturas y abrigos.</p>
+                        <span class="seasonal-tag">Próximamente</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Collections -->
+    <section class="category-collections">
+        <div class="container">
+            <h2 class="section-title">Colecciones por Categoría</h2>
+            <div class="category-grid">
+                <div class="category-collection-card" onclick="window.location.href='vestidos.html'">
+                    <div class="category-collection-image">
+                        <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Vestidos">
+                    </div>
+                    <div class="category-collection-info">
+                        <h3>Vestidos</h3>
+                        <p>Elegancia y estilo para cada ocasión</p>
+                        <div class="category-collection-price">Desde $29.99</div>
+                    </div>
+                </div>
+                <div class="category-collection-card" onclick="window.location.href='abrigos.html'">
+                    <div class="category-collection-image">
+                        <img src="https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Abrigos">
+                    </div>
+                    <div class="category-collection-info">
+                        <h3>Abrigos</h3>
+                        <p>Calidez y diseño en una sola prenda</p>
+                        <div class="category-collection-price">Desde $49.99</div>
+                    </div>
+                </div>
+                <div class="category-collection-card" onclick="window.location.href='trajes.html'">
+                    <div class="category-collection-image">
+                        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Trajes">
+                    </div>
+                    <div class="category-collection-info">
+                        <h3>Trajes</h3>
+                        <p>Elegancia y sofisticación</p>
+                        <div class="category-collection-price">Desde $89.99</div>
+                    </div>
+                </div>
+                <div class="category-collection-card" onclick="window.location.href='deportivo.html'">
+                    <div class="category-collection-image">
+                        <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Deportivo">
+                    </div>
+                    <div class="category-collection-info">
+                        <h3>Colección Deportiva</h3>
+                        <p>Comodidad y rendimiento</p>
+                        <div class="category-collection-price">Desde $19.99</div>
+                    </div>
+                </div>
+                <div class="category-collection-card" onclick="window.location.href='ninos.html'">
+                    <div class="category-collection-image">
+                        <img src="https://images.unsplash.com/photo-1503919545889-a8f5c3d1c8f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Infantil">
+                    </div>
+                    <div class="category-collection-info">
+                        <h3>Moda Infantil</h3>
+                        <p>Para los más pequeños de la casa</p>
+                        <div class="category-collection-price">Desde $14.99</div>
+                    </div>
+                </div>
+                <div class="category-collection-card" onclick="window.location.href='accesorios.html'">
+                    <div class="category-collection-image">
+                        <img src="https://images.unsplash.com/photo-1491637639811-60e2756cc1c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Accesorios">
+                    </div>
+                    <div class="category-collection-info">
+                        <h3>Accesorios</h3>
+                        <p>El toque final para tu look</p>
+                        <div class="category-collection-price">Desde $9.99</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exclusive Collections -->
+    <section class="exclusive-collections">
+        <div class="container">
+            <h2 class="section-title">Colecciones Exclusivas</h2>
+            <div class="exclusive-grid">
+                <div class="exclusive-card" onclick="window.location.href='designer.html'">
+                    <i class="fas fa-crown exclusive-icon"></i>
+                    <h3>Edición Diseñador</h3>
+                    <p>Colaboraciones exclusivas con los mejores diseñadores internacionales</p>
+                    <span class="exclusive-badge">Limited Edition</span>
+                </div>
+                <div class="exclusive-card" onclick="window.location.href='sustainable.html'">
+                    <i class="fas fa-leaf exclusive-icon"></i>
+                    <h3>Moda Sostenible</h3>
+                    <p>Prendas elaboradas con materiales orgánicos y procesos sostenibles</p>
+                    <span class="exclusive-badge">Eco-Friendly</span>
+                </div>
+                <div class="exclusive-card" onclick="window.location.href='capsule.html'">
+                    <i class="fas fa-gem exclusive-icon"></i>
+                    <h3>Cápsula de Lujo</h3>
+                    <p>Selección de piezas únicas para ocasiones especiales</p>
+                    <span class="exclusive-badge">Premium</span>
+                </div>
+                <div class="exclusive-card" onclick="window.location.href='streetwear.html'">
+                    <i class="fas fa-tshirt exclusive-icon"></i>
+                    <h3>Streetwear</h3>
+                    <p>Las tendencias urbanas más actuales</p>
+                    <span class="exclusive-badge">Urbano</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Designer Spotlight -->
+    <section class="designer-spotlight">
+        <div class="container">
+            <div class="designer-content">
+                <div class="designer-info">
+                    <h2>Colección <span>Signature</span></h2>
+                    <p>Descubre nuestra colección exclusiva diseñada en colaboración con reconocidos diseñadores internacionales. Cada pieza cuenta una historia única y representa lo mejor de la artesanía y el diseño contemporáneo.</p>
+                    <div class="designer-stats">
+                        <div class="stat">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Diseñadores</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Piezas exclusivas</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Hecho a mano</div>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="window.location.href='signature.html'">Descubrir Colección</button>
+                </div>
+                <div class="designer-image">
+                    <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Diseñador">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Limited Edition -->
+    <section class="limited-edition">
+        <div class="container">
+            <h2>Edición Limitada</h2>
+            <p>No te pierdas nuestra colección exclusiva de edición limitada. Solo disponible por tiempo limitado.</p>
+            <div class="limited-timer" id="limitedTimer">
+                <div class="timer-box">
+                    <span class="timer-number" id="days">03</span>
+                    <span class="timer-label">Días</span>
+                </div>
+                <div class="timer-box">
+                    <span class="timer-number" id="hours">12</span>
+                    <span class="timer-label">Horas</span>
+                </div>
+                <div class="timer-box">
+                    <span class="timer-number" id="minutes">45</span>
+                    <span class="timer-label">Minutos</span>
+                </div>
+                <div class="timer-box">
+                    <span class="timer-number" id="seconds">30</span>
+                    <span class="timer-label">Segundos</span>
+                </div>
+            </div>
+            <button class="btn btn-outline" style="background: transparent; color: white; border-color: white;" onclick="window.location.href='limited.html'">Ver Colección</button>
+        </div>
+    </section>
+
+    <!-- Modal de Resultados de Búsqueda -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-content">
+            <div class="search-modal-header">
+                <h2>Resultados de búsqueda</h2>
+                <button class="close-modal" id="closeSearchModal">&times;</button>
+            </div>
+            <div class="search-stats" id="searchStats"></div>
+            <div class="search-results-grid" id="searchResultsGrid"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Autenticación -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-modal-content">
+            <button class="auth-close" onclick="closeAuthModal()">&times;</button>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('login')" id="loginTab">Iniciar Sesión</div>
+                <div class="auth-tab" onclick="switchAuthTab('register')" id="registerTab">Registrarse</div>
+            </div>
+
+            <!-- Formulario de Login -->
+            <div class="auth-form active" id="loginForm">
+                <div class="error-message" id="loginError" style="display: none;"></div>
+                <form onsubmit="handleLogin(event)" autocomplete="on">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" name="email" autocomplete="email" required placeholder="tu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <input type="password" id="loginPassword" name="password" autocomplete="current-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="auth-submit" id="loginBtn">
+                        <span>Iniciar Sesión</span>
+                    </button>
+                </form>
+                <div class="auth-social">
+                    <div class="auth-divider"><span>o con</span></div>
+                    <div class="google-signin-btn-container" style="display:flex;justify-content:center;"></div>
+                </div>
+                <div class="auth-footer">
+                    ¿No tienes cuenta? <a onclick="switchAuthTab('register')">Regístrate</a>
+                </div>
+            </div>
+
+            <!-- Formulario de Registro -->
+            <div class="auth-form" id="registerForm">
+                <div class="error-message" id="registerError" style="display: none;"></div>
+                <form onsubmit="handleRegister(event)" autocomplete="on">
+                    <div class="form-group">
+                        <label for="registerName">Nombre completo</label>
+                        <input type="text" id="registerName" name="name" autocomplete="name" required placeholder="María García">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" name="email" autocomplete="email" required placeholder="maria@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Contraseña</label>
+                        <input type="password" id="registerPassword" name="password" autocomplete="new-password" required placeholder="Mínimo 6 caracteres">
+                    </div>
+                    <button type="submit" class="auth-submit" id="registerBtn">
+                        <span>Crear Cuenta</span>
+                    </button>
+                </form>
+                <div class="auth-social">
+                    <div class="auth-divider"><span>o con</span></div>
+                    <div class="google-signin-btn-container" style="display:flex;justify-content:center;"></div>
+                </div>
+                <div class="auth-footer">
+                    ¿Ya tienes cuenta? <a onclick="switchAuthTab('login')">Inicia sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Premium -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Promotional / help / about columns removed as requested -->
+
+                <div class="footer-column">
+                    <h3>Contacto Premium</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> soporte@stylehub.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Calle Moda 123, Madrid</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2024 StyleHub Premium. Todos los derechos reservados.</p>
+                <p>Desarrollado con <i class="fas fa-heart"></i> para los amantes de la moda premium</p>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/pages/colecciones.js"></script>
+    <script src="assets/js/dynamic-page-products.js"></script>
+    <script src="assets/js/mobile-menu-fix.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
